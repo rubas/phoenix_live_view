@@ -224,7 +224,9 @@ defmodule Phoenix.LiveView.JS do
 
   defstruct ops: []
 
-  @opaque internal :: list()
+  # Not @opaque, because Dialyzer on Erlang/OTP 28+ then reports a violation
+  # for every function with a spec that returns `t`
+  @type internal :: list()
   @type t :: %__MODULE__{ops: internal}
 
   @default_transition_time 200
